@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Réservation Séjour — Formulaire Staycation Yakout</title>
+  <meta name="description" content="Formulaire locataire courte durée — thème vacances & chill — envoi via Formspree.">
+
+  <!-- Police moderne -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --primary:#00bfa6;
+      --primary-2:#00a28e;
+      --accent:#ffd27d;
+      --accent-2:#ff9fb2;
+      --ink:#0f172a;
+      --muted:#64748b;
+      --card:#ffffff;
+      --border:#e2e8f0;
+      --bg-1:#e0fbff;
+      --bg-2:#fff6e5;
+      --bg-3:#e9fffa;
+      --ok:#0f9d58;
+      --err:#d93025;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:'Inter', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; color:var(--ink);
+      background: radial-gradient(1200px 700px at -10% -10%, var(--bg-1), transparent 60%),
+                  radial-gradient(1000px 600px at 110% 0%, var(--bg-2), transparent 60%),
+                  radial-gradient(900px 600px at 50% 120%, var(--bg-3), transparent 60%),
+                  #f7f9fb;
+    }
+
+    /* En-tête avec logo */
+    .header{
+      display:flex; align-items:center; justify-content:center; gap:14px;
+      padding: 28px 16px 10px;
+    }
+    .logo{
+      width:48px; height:48px; border-radius:14px; display:grid; place-items:center;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+      box-shadow: 0 8px 24px rgba(0,0,0,.10);
+    }
+    .logo svg{ width:28px; height:28px; filter: drop-shadow(0 1px 1px rgba(0,0,0,.15)); }
+    .brand{ font-weight:700; font-size:22px; letter-spacing:.2px }
+    .tag{ color:var(--muted); font-size:14px; margin-top:2px; text-align:center }
+
+    /* Carte formulaire */
+    .wrap{
+      max-width: 860px; margin: 12px auto 40px; padding: 0 16px;
+    }
+    .card{
+      background: var(--card);
+      border:1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.06);
+      overflow:hidden;
+    }
+    .hero{
+      background: linear-gradient(135deg, rgba(0,191,166,.12), rgba(255,210,125,.18)),
+                  url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width=\"1200\" height=\"300\"><defs><linearGradient id=\"g\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"%2300bfa6\" stop-opacity=\"0.25\"/><stop offset=\"1\" stop-color=\"%23ffd27d\" stop-opacity=\"0.25\"/></linearGradient></defs><rect width=\"1200\" height=\"300\" fill=\"url(%23g)\"/></svg>');
+      background-size: cover;
+      padding: 24px;
+      display:flex; align-items:center; justify-content:space-between; gap:16px;
+    }
+    .hero h1{ margin:0; font-size:24px }
+    .hero p{ margin:6px 0 0; color:var(--muted) }
+
+    form{ padding:22px 24px 26px }
+    label{ display:block; font-weight:600; margin: 12px 0 6px }
+    input, select, textarea{
+      width:100%; padding:12px 12px;
+      border:1px solid var(--border); border-radius: 12px; background:#fff;
+      outline:none; transition: border-color .15s, box-shadow .15s;
+      font-size:14px;
+    }
+    textarea{ min-height:110px; resize:vertical }
+    input:focus, select:focus, textarea:focus{
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(0,191,166,.12);
+    }
+
+    .row{ display:grid; grid-template-columns: 1fr 1fr; gap:14px }
+    @media (max-width: 720px){ .row{ grid-template-columns: 1fr } }
+
+    .chips{ display:flex; gap:10px; flex-wrap:wrap; margin-top:6px }
+    .chip{
+      padding: 6px 10px; border-radius: 999px; font-size:12px; font-weight:600;
+      background: #f1f5f9; border:1px dashed #d6e0ea; color:#475569;
+    }
+
+    .consent{ display:flex; gap:10px; align-items:flex-start; margin-top: 14px }
+    .consent input{ margin-top: 4px }
+
+    .actions{ display:flex; gap:10px; align-items:center; margin-top: 16px }
+    .btn{
+      appearance:none; border:0; cursor:pointer; color:#fff; font-weight:700;
+      padding: 12px 18px; border-radius: 12px; letter-spacing:.2px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      box-shadow: 0 8px 20px rgba(0,191,166,.28);
+      transition: transform .06s ease, filter .15s ease;
+    }
+    .btn:hover{ filter: brightness(1.02) }
+    .btn:active{ transform: translateY(1px) }
+    .btn[disabled]{ opacity:.6; cursor:not-allowed }
+
+    .status{ font-size:14px; margin-top: 2px }
+    .ok{ color: var(--ok) } .err{ color: var(--err) }
+
+    /* pied de page décor */
+    .footer{
+      display:flex; align-items:center; justify-content:center; gap:10px;
+      color:var(--muted); font-size:12px; padding: 12px 0 24px;
+    }
+    .hp{ position:absolute; left:-10000px; top:auto; width:1px; height:1px; overflow:hidden }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="logo" aria-hidden="true">
+      <!-- Petit logo palmier -->
+      <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 22v-7" />
+        <path d="M12 15c0-3 2.5-6 6-6 1.5 0 3 .5 4 1.5-1 .5-2 .5-3 .5-2.5 0-4 1-5 2" />
+        <path d="M12 15c0-3-2.5-6-6-6-1.5 0-3 .5-4 1.5 1 .5 2 .5 3 .5 2.5 0 4 1 5 2" />
+        <path d="M12 12c0-2 1.5-4.5 4-5.5 1-.5 2-.5 3-.5-1-1-2.5-1.5-4-1.5-2 0-3.5.8-5 2" />
+      </svg>
+    </div>
+    <div>
+      <div class="brand">Sea & Sun Stays</div>
+      <div class="tag">Formulaire de réservation — Staycation Yakout 🌴</div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="card">
+      <div class="hero">
+        <div>
+          <h1>Prépare ton séjour</h1>
+          <p>Dis‑nous qui vient, quand, et s’il y a des demandes particulières. On s’occupe du reste.</p>
+        </div>
+        <div class="chips">
+          <div class="chip">🌊 Bord de mer</div>
+          <div class="chip">⛱️ Chill</div>
+          <div class="chip">☀️ Sun-ready</div>
+        </div>
+      </div>
+
+      <form id="locForm">
+        <div class="row">
+          <div><label>Prénom <input name="prenom" required></label></div>
+          <div><label>Nom <input name="nom" required></label></div>
+        </div>
+
+        <div class="row">
+          <div><label>Email <input name="email" type="email" required></label></div>
+          <div><label>Téléphone <input name="telephone" type="tel" placeholder="+33 6 12 34 56 78"></label></div>
+        </div>
+
+        <div class="row">
+          <div><label>Date d’arrivée <input name="date_arrivee" type="date" required></label></div>
+          <div><label>Date de départ <input name="date_depart" type="date" required></label></div>
+        </div>
+
+        <div class="row">
+          <div><label>Voyageurs <input name="voyageurs" type="number" min="1" value="1" required></label></div>
+          <div><label>Heure d’arrivée (estimée) <input name="heure_arrivee" type="time"></label></div>
+        </div>
+
+        <div class="row">
+          <div>
+            <label>Type de pièce d’identité
+              <select name="type_piece">
+                <option value="">—</option>
+                <option>Carte d’identité</option>
+                <option>Passeport</option>
+                <option>Permis de conduire</option>
+              </select>
+            </label>
+          </div>
+          <div><label>N° de pièce <input name="numero_piece"></label></div>
+        </div>
+
+        <label>Adresse du logement (si connu) <input name="adresse_logement" placeholder="N°, rue, ville"></label>
+        <label>Commentaires / demandes particulières <textarea name="commentaires" rows="4" placeholder="Ex : lit bébé, arrivée tardive, allergie…"></textarea></label>
+
+        <!-- Options Formspree -->
+        <input type="hidden" name="_subject" value="Nouveau locataire — séjour courte durée" />
+        <!-- <input type="hidden" name="_next" value="https://votre-domaine.fr/merci.html" /> -->
+
+        <!-- Honeypot anti-spam -->
+        <input class="hp" type="text" name="website" autocomplete="off" tabindex="-1" />
+
+        <div class="consent">
+          <input id="consent" type="checkbox" required />
+          <label for="consent">J’accepte que mes informations soient utilisées pour la réservation et la communication. <span class="muted" style="color:var(--muted)">(conservation limitée à la gestion du séjour)</span></label>
+        </div>
+
+        <div class="actions">
+          <button id="sendBtn" type="submit" class="btn">Envoyer la demande</button>
+          <div id="status" class="status"></div>
+        </div>
+      </form>
+    </div>
+
+    <div class="footer">© Staycation Yakout — take it easy, take it breezy 🌴</div>
+  </div>
+
+  <script>
+    // Ton endpoint Formspree
+    const ENDPOINT = "https://formspree.io/f/mzzvorww";
+
+    const form = document.getElementById('locForm');
+    const statusEl = document.getElementById('status');
+    const sendBtn = document.getElementById('sendBtn');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      statusEl.textContent = '';
+      statusEl.className = 'status';
+
+      // Honeypot anti-spam
+      if (form.website && form.website.value) {
+        statusEl.textContent = '❌ Envoi bloqué (anti‑spam).';
+        statusEl.classList.add('err');
+        return;
+      }
+
+      if (!form.reportValidity()) return;
+
+      const data = new FormData(form);
+      sendBtn.disabled = true;
+      sendBtn.textContent = 'Envoi…';
+
+      try {
+        const res = await fetch(ENDPOINT, {
+          method: 'POST',
+          headers: { 'Accept': 'application/json' },
+          body: data
+        });
+
+        if (res.ok) {
+          statusEl.textContent = '✅ Merci ! Votre demande a bien été envoyée.';
+          statusEl.classList.add('ok');
+          form.reset();
+        } else {
+          const err = await res.json().catch(()=> ({}));
+          statusEl.textContent = '❌ Erreur lors de l’envoi.' + (err?.errors ? ' ' + err.errors.map(e=>e.message).join(' ') : '');
+          statusEl.classList.add('err');
+        }
+      } catch (e) {
+        statusEl.textContent = '❌ Impossible de contacter le service. Vérifiez votre connexion.';
+        statusEl.classList.add('err');
+      } finally {
+        sendBtn.disabled = false;
+        sendBtn.textContent = 'Envoyer la demande';
+      }
+    });
+  </script>
+</body>
+</html>
